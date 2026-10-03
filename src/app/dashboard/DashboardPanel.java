@@ -42,7 +42,7 @@ public class DashboardPanel extends JPanel implements Scene {
                 "🎮 Trận Địa Xe Tăng",
                 "Chơi Minigame Battle Tank 2D",
                 new Rectangle(200, 260, 250, 100),
-                () -> SceneManager.getInstance().switchScene("TANK_GAME")));
+                () -> SceneManager.getInstance().switchScene(app.games.tank.TankGamePanel.SCENE_NAME)));
 
         // Item 2: Minigame Bắn Súng
         items.add(new InteractiveItem(
