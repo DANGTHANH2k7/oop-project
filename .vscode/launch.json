@@ -6,6 +6,13 @@
       "name": "Main",
       "request": "launch",
       "mainClass": "app.Main",
+      "projectName": "oop-project_fb4db0c3"
+    },
+    {
+      "type": "java",
+      "name": "Main",
+      "request": "launch",
+      "mainClass": "app.Main",
       "projectName": "oop-project_fe228cc4"
     },
     {
