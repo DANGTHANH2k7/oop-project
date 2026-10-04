@@ -12,11 +12,11 @@ public abstract class GameObject {
         this.width = width; this.height = height;
     }
 
-    public void update() {} 
+    public void update() {}
     public abstract void render(Graphics2D g2d);
 
     public Rectangle getBounds() {
-        return new Rectangle((int)x - width/2, (int)y - height/2, width, height);
+        return new Rectangle((int)(x - width/2), (int)(y - height/2), width, height);
     }
     public double getX() { return x; }
     public double getY() { return y; }
