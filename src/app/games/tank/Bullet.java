@@ -19,18 +19,29 @@ public class Bullet extends GameObject {
 
     @Override
     public void update() {
-        if (System.currentTimeMillis() - startTime > 10000) active = false; // Tồn tại 10s
-        x += dx; y += dy;
+        if (System.currentTimeMillis() - startTime > 10000) active = false;
+        x += dx;
+        y += dy;
     }
 
     public void checkWallCollision(List<Shape> walls) {
-        Rectangle2D b = new Rectangle2D.Double(x - 4, y - 4, 8, 8);
-        for (Shape s : walls) {
-            if (s.intersects(b)) {
-                Rectangle2D r = s.getBounds2D();
-                if (x < r.getMinX() || x > r.getMaxX()) dx = -dx; else dy = -dy;
+        Rectangle2D bulletBounds = new Rectangle2D.Double(x - 4, y - 4, 8, 8);
+        for (Shape wall : walls) {
+            if (wall.intersects(bulletBounds)) {
+                Rectangle2D wb = wall.getBounds2D();
+                // Kiểm tra va chạm cạnh nào để đổi hướng vector
+                double overlapLeft = (x + 4) - wb.getMinX();
+                double overlapRight = wb.getMaxX() - (x - 4);
+                double overlapTop = (y + 4) - wb.getMinY();
+                double overlapBottom = wb.getMaxY() - (y - 4);
+
+                double minOverlap = Math.min(Math.min(overlapLeft, overlapRight), Math.min(overlapTop, overlapBottom));
+
+                if (minOverlap == overlapLeft || minOverlap == overlapRight) dx = -dx;
+                else dy = -dy;
+
                 bounces++;
-                if (bounces > 12) active = false;
+                if (bounces > 15) active = false;
                 break;
             }
         }
