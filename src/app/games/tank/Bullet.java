@@ -1,56 +1,45 @@
 package app.games.tank;
-
+import app.games.common.GameObject;
 import java.awt.*;
-import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.util.List;
 
 public class Bullet extends GameObject {
     private double dx, dy;
-    private long spawnTime;
+    private long start;
     private int bounces = 0;
-    private boolean active = true;
 
     public Bullet(double x, double y, double angle) {
-        super(x, y, angle);
-        this.speed = GameConfig.BULLET_SPEED;
+        super(x, y, 6, 6);
+        double speed = 7.5;
         this.dx = Math.cos(angle) * speed;
         this.dy = Math.sin(angle) * speed;
-        this.spawnTime = System.currentTimeMillis();
-    }
-
-    // Đổi tham số thành List<Shape> để nhận được cả kim cương và tường
-    public void update(List<Shape> walls) {
-        if (System.currentTimeMillis() - spawnTime > 10000) { active = false; return; }
-
-        double nextX = x + dx;
-        double nextY = y + dy;
-        Rectangle2D bulletBounds = new Rectangle2D.Double(nextX - 3, nextY - 3, 6, 6);
-
-        for (Shape wall : walls) {
-            if (wall.intersects(bulletBounds)) {
-                // Logic phản xạ dựa trên Bounding Box của vật cản
-                Rectangle2D b = wall.getBounds2D();
-                if (x <= b.getMinX() || x >= b.getMaxX()) {
-                    dx = -dx;
-                } else {
-                    dy = -dy;
-                }
-                bounces++;
-                if (bounces > GameConfig.MAX_BOUNCES) active = false;
-                break;
-            }
-        }
-        x += dx;
-        y += dy;
+        this.start = System.currentTimeMillis();
     }
 
     @Override
-    public void draw(Graphics g) {
+    public void update() {
+        if (System.currentTimeMillis() - start > 10000) active = false;
+        x += dx; y += dy;
+    }
+
+    public void checkWallCollision(List<Shape> walls) {
+        Rectangle2D b = new Rectangle2D.Double(x - 3, y - 3, 6, 6);
+        for (Shape s : walls) {
+            if (s.intersects(b)) {
+                Rectangle2D r = s.getBounds2D();
+                if (x < r.getMinX() || x > r.getMaxX()) dx = -dx;
+                else dy = -dy;
+                bounces++;
+                if (bounces > 10) active = false;
+                break;
+            }
+        }
+    }
+
+    @Override
+    public void render(Graphics2D g) {
         g.setColor(Color.BLACK);
         g.fillOval((int)x - 3, (int)y - 3, 6, 6);
     }
-
-    public boolean isActive() { return active; }
-    public Rectangle2D getBounds2D() { return new Rectangle2D.Double(x - 3, y - 3, 6, 6); }
 }
