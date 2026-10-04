@@ -3,6 +3,9 @@ package app.dashboard;
 import app.core.AssetLoader;
 import app.core.Scene;
 import app.core.SceneManager;
+import app.games.shooter.ShooterGamePanel;
+import app.games.tank.TankGamePanel;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Cursor;
@@ -584,13 +587,15 @@ public class DashboardPanel extends JPanel implements Scene {
         javax.swing.SwingUtilities.invokeLater(() -> {
             app.core.GameWindow window = new app.core.GameWindow("Bảo Tàng Lịch Sử VR");
             SceneManager sceneManager = new SceneManager(window);
-
             DashboardPanel dashboard = new DashboardPanel();
             QuizGamePanel quizGame = new QuizGamePanel();
-
+            TankGamePanel tankGame = new TankGamePanel();       
+            ShooterGamePanel shooterGame = new ShooterGamePanel();
             sceneManager.registerScene(dashboard);
             sceneManager.registerScene(quizGame);
-
+            sceneManager.registerScene(tankGame);
+            sceneManager.registerScene(shooterGame);
+            
             sceneManager.switchScene(DashboardPanel.SCENE_NAME);
             window.display();
         });
