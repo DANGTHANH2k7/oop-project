@@ -3,6 +3,20 @@
   "configurations": [
     {
       "type": "java",
+      "name": "DashboardPanel",
+      "request": "launch",
+      "mainClass": "app.dashboard.DashboardPanel",
+      "projectName": "oop-project_15c4835d"
+    },
+    {
+      "type": "java",
+      "name": "Main",
+      "request": "launch",
+      "mainClass": "app.Main",
+      "projectName": "oop-project_15c4835d"
+    },
+    {
+      "type": "java",
       "name": "Main",
       "request": "launch",
       "mainClass": "app.Main",
