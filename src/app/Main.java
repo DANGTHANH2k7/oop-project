@@ -3,7 +3,7 @@ package app;
 import app.core.GameWindow;
 import app.core.SceneManager;
 import app.dashboard.DashboardPanel;
-import app.games.shooter.ShooterGamePanel;
+import app.games.shooter.ShootingLobbyScene;
 import app.games.tank.TankGamePanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -29,7 +29,7 @@ public class Main {
             SceneManager sceneManager = new SceneManager(window);
             sceneManager.registerScene(new DashboardPanel());
             sceneManager.registerScene(new TankGamePanel());
-            sceneManager.registerScene(new ShooterGamePanel());
+            sceneManager.registerScene(new ShootingLobbyScene());
 
             // 3. Mặc định mở vào Dashboard
             sceneManager.switchScene(DashboardPanel.SCENE_NAME);
