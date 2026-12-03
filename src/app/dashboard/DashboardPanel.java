@@ -113,7 +113,7 @@ public class DashboardPanel extends JPanel implements Scene {
                 "Trắc Nghiệm Lịch Sử",
                 "Chuyển sang Minigame Quiz Trắc Nghiệm Kiến Thức",
                 new Rectangle(1020, 640, 220, 48),
-                () -> SceneManager.getInstance().switchScene("QUIZ_GAME"));
+                () -> SceneManager.getInstance().switchScene(QuizGamePanel.SCENE_NAME));
 
         // ================= GIAN XE TĂNG 843 (GÓC 0°) =================
         List<InteractiveItem> tankItems = new ArrayList<>();
