@@ -1,6 +1,6 @@
 # 🚀 Hướng Dẫn Toàn Diện Cho Team (Team Walkthrough)
 > **Đồ án Lập trình Hướng đối tượng (OOP) - Java 17 Swing**  
-> Dự án: **Interactive Dashboard & 2D Minigames (Battle Tank & Target Shooter)**
+> Dự án: **Interactive Dashboard & 2D Minigame (Battle Tank)**
 
 ---
 
@@ -26,7 +26,7 @@ Dự án được cấu trúc theo mô hình **Domain-Driven tinh gọn**, bắt
 OOP-Project/
 ├── .vscode/                          # Cấu hình tự động cho VS Code (F5 là chạy)
 ├── assets/                           # Nơi chứa tài nguyên game
-│   ├── images/                       # dashboard/, tank/, shooter/
+│   ├── images/                       # dashboard/, tank/
 │   └── audio/                        # bgm/, sfx/ (.wav)
 ├── docs/                             # Sơ đồ Astah UML & Tài liệu thiết kế
 │   └── TEAM_WALKTHROUGH.md           # File hướng dẫn này
@@ -48,10 +48,8 @@ OOP-Project/
             │   ├── GameObject.java   # Lớp cha thực thể (x, y, hitbox AABB)
             │   ├── GamePanel.java    # Khung game loop 60 FPS (Timer)
             │   └── Direction.java    # Enum 4 hướng: UP, DOWN, LEFT, RIGHT
-            ├── tank/                 # [TEAM 2 PHỤ TRÁCH] Minigame Xe Tăng
-            │   └── TankGamePanel.java
-            └── shooter/              # [TEAM 2 PHỤ TRÁCH] Minigame Bắn Súng
-                └── ShooterGamePanel.java
+            └── tank/                 # [TEAM 2 PHỤ TRÁCH] Minigame Xe Tăng
+                └── TankGamePanel.java
 ```
 
 ---
@@ -59,7 +57,7 @@ OOP-Project/
 ## 🔄 3. Cơ Chế Hoạt Động Cốt Lõi (Architecture Flow)
 
 ### Chuyển cảnh Đa hình (`SceneManager`):
-Mọi màn hình (Dashboard, Tank Game, Shooter Game) đều implement interface `Scene`.  
+Mọi màn hình (Dashboard, Tank Game) đều implement interface `Scene`.  
 `GameWindow` sử dụng `CardLayout` kích thước chuẩn **1280 x 720**.
 
 ```mermaid
@@ -68,9 +66,7 @@ flowchart TD
     GameWindow --> SceneManager[SceneManager]
     SceneManager -->|Mặc định| Dashboard[DashboardPanel]
     Dashboard -->|Bấm nút Xe Tăng| TankGame[TankGamePanel]
-    Dashboard -->|Bấm nút Bắn Súng| ShooterGame[ShooterGamePanel]
     TankGame -->|Phím ESC| Dashboard
-    ShooterGame -->|Phím ESC| Dashboard
 ```
 
 ### Quy tắc nạp Tài nguyên (Assets):
@@ -83,20 +79,17 @@ flowchart TD
 
 ## 👥 4. Phân Công Nhiệm Vụ 2 Team (Roadmap 4 Tuần)
 
-### 🔹 Team 1: Dashboard $\rightarrow$ Shooter Game (Minigame Bắn Súng)
+### 🔹 Team 1: Dashboard & Hồ Sơ Bảo Tàng Ảo
 * **Tuần 1:**
   - Thiết kế Use Case và Class Diagram cho Dashboard trên Astah (`docs/usecase.astah`, `docs/class.astah`).
-  - Sưu tầm ảnh background phòng thí nghiệm/phòng học và các icon đồ vật đặt trong phòng.
+  - Sưu tầm ảnh background phòng bảo tàng và các icon đồ vật trưng bày.
   - Chuẩn bị âm thanh click/hover (.wav).
 * **Tuần 2:**
-  - Hoàn thiện `DashboardPanel`: Hiệu ứng hover phát sáng viền đồ vật, click mở pop-up dialog giới thiệu hoặc chuyển scene.
+  - Hoàn thiện `DashboardPanel`: Hiệu ứng hover phát sáng viền đồ vật, xoay góc nhìn 180°, click mở pop-up dialog giới thiệu hoặc chuyển scene.
   - Nghiệm thu dứt điểm tính năng phòng Dashboard.
 * **Tuần 3:**
-  - Thiết kế sơ đồ lớp `games.shooter` trong Astah.
-  - Triển khai game bắn súng trong `ShooterGamePanel`:
-    - Pháo quay nòng theo tọa độ chuột (`Math.atan2`).
-    - Click chuột bắn đạn bay theo góc.
-    - Quái/mục tiêu rơi từ trên xuống, tính điểm khi đạn chạm mục tiêu.
+  - Thiết kế hệ thống kế thừa `BaseDocsDialog`, `TankDocsDialog` và `WeaponDocsDialog`.
+  - Hoàn thiện nội dung tư liệu lịch sử và thông số kỹ thuật hiện vật.
 * **Tuần 4:**
   - Đồng bộ sơ đồ lớp Astah khớp 100% tên biến/hàm với code Java thực tế.
   - Xuất các file ảnh sơ đồ `.png` lưu vào thư mục `docs/`.
@@ -155,7 +148,7 @@ java -jar app.jar
    - Repo đã có sẵn file `.gitignore`. Trước khi `git add`, hãy gõ `git status` kiểm tra kỹ.
 2. **Quy tắc chia nhánh:**
    - Nhánh `main`: Chỉ chứa code đã chạy ổn định và có thể demo được.
-   - Nhánh `feature/dashboard-shooter`: Nhánh làm việc của **Team 1**.
+   - Nhánh `feature/dashboard`: Nhánh làm việc của **Team 1**.
    - Nhánh `feature/engine-tank`: Nhánh làm việc của **Team 2**.
 3. **Quy trình đẩy code hàng ngày:**
    ```bash

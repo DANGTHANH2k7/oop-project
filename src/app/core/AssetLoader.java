@@ -6,43 +6,38 @@ import java.io.InputStream;
 import javax.imageio.ImageIO;
 
 /**
- * Nạp tài nguyên hình ảnh an toàn cho cả khi chạy trong IDE và khi đóng gói
- * Runnable JAR.
+ * Nạp tài nguyên hình ảnh thông minh, tự động tìm kiếm trong toàn bộ cấu trúc dự án.
  */
 public class AssetLoader {
 
-    private AssetLoader() {
-        // Utility class
-    }
+    private AssetLoader() {}
 
-    /**
-     * Nạp ảnh từ đường dẫn tương đối (ví dụ: "assets/images/dashboard/bg.png").
-     * Ưu tiên tìm trong ClassLoader (JAR), nếu không thấy fallback sang hệ thống
-     * file cục bộ.
-     */
     public static BufferedImage loadImage(String path) {
-        // Chuẩn hóa đường dẫn cho ClassLoader (bắt đầu bằng '/')
+        // 1. Thử nạp qua ClassLoader (Dùng cho JAR hoặc Resources chuẩn)
         String resourcePath = path.startsWith("/") ? path : "/" + path;
-
         try (InputStream is = AssetLoader.class.getResourceAsStream(resourcePath)) {
-            if (is != null) {
-                return ImageIO.read(is);
+            if (is != null) return ImageIO.read(is);
+        } catch (Exception ignored) {}
+
+        // 2. Thử các đường dẫn tương đối từ thư mục làm việc (Working Directory)
+        // Chúng ta sẽ thử các "biến thể" phổ biến mà bạn đang dùng
+        String[] searchPaths = {
+            path,                                  // Giữ nguyên (ví dụ: assets/images/...)
+            "src/" + path,                         // Thêm src/
+            "src/app/" + path,                     // Thêm src/app/
+            path.replace("app/", "")      // Thử bỏ tiền tố app/ nếu có
+        };
+
+        for (String s : searchPaths) {
+            File file = new File(s);
+            if (file.exists()) {
+                try {
+                    return ImageIO.read(file);
+                } catch (Exception ignored) {}
             }
-        } catch (Exception e) {
-            System.err.println("[AssetLoader] Lỗi đọc stream: " + path + " -> " + e.getMessage());
         }
 
-        // Fallback: Tìm trực tiếp từ thư mục làm việc cục bộ
-        File file = new File(path);
-        if (file.exists()) {
-            try {
-                return ImageIO.read(file);
-            } catch (Exception e) {
-                System.err.println("[AssetLoader] Lỗi đọc file: " + path + " -> " + e.getMessage());
-            }
-        }
-
-        System.err.println("[AssetLoader] Không tìm thấy ảnh: " + path);
+        System.err.println("[AssetLoader] KHÔNG TÌM THẤY ẢNH: " + path);
         return null;
     }
 }
