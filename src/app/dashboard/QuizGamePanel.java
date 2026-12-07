@@ -61,7 +61,7 @@ public class QuizGamePanel extends JPanel implements Scene {
         JButton btnBack = new JButton("⬅ Quay Về Dashboard");
         btnBack.setFont(new Font("SansSerif", Font.BOLD, 14));
         btnBack.setBackground(new Color(52, 73, 94));
-        btnBack.setForeground(Color.WHITE);
+        btnBack.setForeground(Color.BLACK);
         btnBack.setFocusPainted(false);
         btnBack.setCursor(new Cursor(Cursor.HAND_CURSOR));
         btnBack.addActionListener(e -> SceneManager.getInstance().switchScene(DashboardPanel.SCENE_NAME));
@@ -104,7 +104,7 @@ public class QuizGamePanel extends JPanel implements Scene {
             btnOptions[i] = new JButton("Đáp án " + i);
             btnOptions[i].setFont(new Font("SansSerif", Font.PLAIN, 16));
             btnOptions[i].setBackground(new Color(45, 52, 65));
-            btnOptions[i].setForeground(Color.WHITE);
+            btnOptions[i].setForeground(Color.BLACK);
             btnOptions[i].setFocusPainted(false);
             btnOptions[i].setCursor(new Cursor(Cursor.HAND_CURSOR));
             btnOptions[i].addActionListener(e -> handleAnswer(optionIndex));
@@ -219,7 +219,7 @@ public class QuizGamePanel extends JPanel implements Scene {
 
         JButton btnOk = new JButton("ĐÃ HIỂU");
         btnOk.setFont(new Font("SansSerif", Font.BOLD, 13));
-        btnOk.setForeground(Color.WHITE);
+        btnOk.setForeground(Color.BLACK);
         btnOk.setBackground(btnColor);
         btnOk.setFocusPainted(false);
         btnOk.setCursor(new Cursor(Cursor.HAND_CURSOR));

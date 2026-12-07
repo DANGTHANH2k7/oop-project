@@ -28,6 +28,8 @@ public class TankGamePanel extends GamePanel {
     private Rectangle btnEasy = new Rectangle(515, 300, 250, 70);
     private Rectangle btnMed = new Rectangle(515, 390, 250, 70);
     private Rectangle btnHard = new Rectangle(515, 480, 250, 70);
+    private Rectangle btnExit = new Rectangle(20, 12, 210, 38);
+    private boolean exitHovered = false;
 
     public TankGamePanel() {
         super(SCENE_NAME);
@@ -36,20 +38,48 @@ public class TankGamePanel extends GamePanel {
         setupInput();
     }
 
+    private void exitToDashboard() {
+        keys.clear();
+        exitHovered = false;
+        setCursor(Cursor.getDefaultCursor());
+        state = State.BRIEFING;
+        SceneManager.getInstance().switchScene(DashboardPanel.SCENE_NAME);
+    }
+
     private void setupInput() {
         addKeyListener(new KeyAdapter() {
-            @Override public void keyPressed(KeyEvent e) { keys.add(e.getKeyCode()); }
+            @Override public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                    exitToDashboard();
+                    return;
+                }
+                keys.add(e.getKeyCode());
+            }
             @Override public void keyReleased(KeyEvent e) { keys.remove(e.getKeyCode()); }
         });
         addMouseListener(new MouseAdapter() {
             @Override public void mousePressed(MouseEvent e) {
                 Point p = e.getPoint();
+                if (btnExit.contains(p)) {
+                    exitToDashboard();
+                    return;
+                }
                 if (state == State.BRIEFING && btnReady.contains(p)) state = State.SELECTION;
                 else if (state == State.SELECTION) {
                     if (btnEasy.contains(p)) initMission(0.65);
                     else if (btnMed.contains(p)) initMission(0.38);
                     else if (btnHard.contains(p)) initMission(0.18);
                 } else if (state == State.RESULT) state = State.BRIEFING;
+            }
+        });
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override public void mouseMoved(MouseEvent e) {
+                boolean hovered = btnExit.contains(e.getPoint());
+                if (hovered != exitHovered) {
+                    exitHovered = hovered;
+                    setCursor(hovered ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR) : Cursor.getDefaultCursor());
+                    repaint();
+                }
             }
         });
     }
@@ -113,10 +143,14 @@ public class TankGamePanel extends GamePanel {
     }
 
     @Override
+    public void onExit() {
+        super.onExit();
+        keys.clear();
+    }
+
+    @Override
     protected void updateGame() {
         if (state == State.PLAYING) {
-            if (keys.contains(KeyEvent.VK_ESCAPE)) SceneManager.getInstance().switchScene(DashboardPanel.SCENE_NAME);
-            
             p1.move(keys.contains(KeyEvent.VK_W), keys.contains(KeyEvent.VK_S), keys.contains(KeyEvent.VK_A), keys.contains(KeyEvent.VK_D), walls);
             if (keys.contains(KeyEvent.VK_SPACE)) p1.shoot();
             
@@ -189,6 +223,24 @@ public class TankGamePanel extends GamePanel {
             p1.render(g); p2.render(g);
             particles.forEach(p -> p.draw(g));
         } else drawUI(g);
+
+        drawExitButton(g);
+    }
+
+    private void drawExitButton(Graphics2D g) {
+        g.setColor(exitHovered ? new Color(192, 57, 43) : new Color(30, 36, 48, 220));
+        g.fillRoundRect(btnExit.x, btnExit.y, btnExit.width, btnExit.height, 14, 14);
+        g.setColor(exitHovered ? Color.WHITE : new Color(230, 126, 34));
+        g.setStroke(new BasicStroke(2f));
+        g.drawRoundRect(btnExit.x, btnExit.y, btnExit.width, btnExit.height, 14, 14);
+
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("SansSerif", Font.BOLD, 14));
+        FontMetrics fm = g.getFontMetrics();
+        String label = "← Dashboard (ESC)";
+        int tx = btnExit.x + (btnExit.width - fm.stringWidth(label)) / 2;
+        int ty = btnExit.y + (btnExit.height + fm.getAscent()) / 2 - 2;
+        g.drawString(label, tx, ty);
     }
 
     private void drawUI(Graphics2D g) {
