@@ -3,28 +3,9 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Main",
-      "request": "launch",
-      "mainClass": "app.Main",
-<<<<<<< HEAD
-      "projectName": "oop-project_fb4db0c3"
-=======
-      "projectName": "oop-project_c31e8e8a"
->>>>>>> 817659fedbc3f1903f37247b7e6874ff10521dd6
-    },
-    {
-      "type": "java",
-      "name": "Main",
-      "request": "launch",
-      "mainClass": "app.Main",
-      "projectName": "oop-project_fe228cc4"
-    },
-    {
-      "type": "java",
       "name": "Run Main (F5)",
       "request": "launch",
-      "mainClass": "app.Main",
-      "projectName": "oop-project"
+      "mainClass": "app.Main"
     }
   ]
 }

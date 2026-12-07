@@ -37,7 +37,7 @@ public class DashboardPanel extends JPanel implements Scene {
     private final Map<ViewDirection, List<InteractiveItem>> itemsByView = new EnumMap<>(ViewDirection.class);
 
     private InteractiveItem tankItem, docsButtonItem, gameButtonItem;
-    private InteractiveItem cabinetItem, weaponDocsButtonItem, weaponGameButtonItem;
+    private InteractiveItem cabinetItem, weaponDocsButtonItem;
     private InteractiveItem turnButtonItem;
 
     public DashboardPanel() {
@@ -74,12 +74,9 @@ public class DashboardPanel extends JPanel implements Scene {
         cabinetItem = new InteractiveItem("cabinet_exhibit", "Vũ Khí & Khí Tài", "Gian trưng bày súng & khí tài",
                 new Rectangle(350, 220, 580, 400), this::openWeaponDocs);
         weaponDocsButtonItem = new InteractiveItem("btn_weapon_docs", "📖 Xem Hồ Sơ Vũ Khí", "Xem ma trận thông số",
-                new Rectangle(540, 310, 200, 36), this::openWeaponDocs);
-        weaponGameButtonItem = new InteractiveItem("btn_weapon_game", "🎯 Vào Trường Bắn Pháo", "Chơi Minigame Bắn Súng",
-                new Rectangle(540, 355, 200, 36), () -> SceneManager.getInstance().switchScene("SHOOTER_GAME"));
+                new Rectangle(540, 300, 200, 36), this::openWeaponDocs);
 
         exhibitItems.add(weaponDocsButtonItem);
-        exhibitItems.add(weaponGameButtonItem);
         exhibitItems.add(cabinetItem);
         itemsByView.put(ViewDirection.EXHIBIT_VIEW, exhibitItems);
     }
@@ -121,7 +118,7 @@ public class DashboardPanel extends JPanel implements Scene {
         if (currentDirection == ViewDirection.TANK_VIEW) {
             if (docsButtonItem.isHovered() || gameButtonItem.isHovered()) tankItem.setHovered(true);
         } else {
-            if (weaponDocsButtonItem.isHovered() || weaponGameButtonItem.isHovered()) cabinetItem.setHovered(true);
+            if (weaponDocsButtonItem.isHovered()) cabinetItem.setHovered(true);
         }
         setCursor(cursorHand ? Cursor.getPredefinedCursor(Cursor.HAND_CURSOR) : Cursor.getDefaultCursor());
         repaint();
@@ -238,7 +235,7 @@ public class DashboardPanel extends JPanel implements Scene {
             g2d.fillOval(630, 390, 20, 20);
             return;
         }
-        int cardX = 520, cardY = 220, cardW = 240, cardH = 185;
+        int cardX = 520, cardY = 220, cardW = 240, cardH = 145;
         g2d.setColor(new Color(20, 24, 33, 235));
         g2d.fillRoundRect(cardX, cardY, cardW, cardH, 14, 14);
         g2d.setColor(Color.WHITE);
@@ -250,12 +247,5 @@ public class DashboardPanel extends JPanel implements Scene {
         g2d.fillRect(d.x, d.y, d.width, d.height);
         g2d.setColor(Color.WHITE);
         g2d.drawString(weaponDocsButtonItem.getName(), d.x + 10, d.y + 22);
-
-        // Vẽ nút Game Bắn súng
-        Rectangle gm = weaponGameButtonItem.getBounds();
-        g2d.setColor(weaponGameButtonItem.isHovered() ? new Color(37, 99, 235) : new Color(30, 58, 138));
-        g2d.fillRect(gm.x, gm.y, gm.width, gm.height);
-        g2d.setColor(Color.WHITE);
-        g2d.drawString(weaponGameButtonItem.getName(), gm.x + 10, gm.y + 22);
     }
 }

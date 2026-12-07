@@ -4,7 +4,6 @@ package app;
 import app.core.GameWindow;
 import app.core.SceneManager;
 import app.dashboard.DashboardPanel;
-import app.games.shooter.ShooterGamePanel;
 import app.games.tank.TankGamePanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -30,7 +29,6 @@ public class Main {
             SceneManager sceneManager = new SceneManager(window);
             sceneManager.registerScene(new DashboardPanel());
             sceneManager.registerScene(new TankGamePanel());
-            sceneManager.registerScene(new ShooterGamePanel());
 
             // 3. Mặc định mở vào Dashboard
             sceneManager.switchScene(DashboardPanel.SCENE_NAME);
@@ -367,15 +365,7 @@ public class DashboardPanel extends JPanel implements Scene {
                 new Rectangle(200, 260, 250, 100),
                 () -> SceneManager.getInstance().switchScene("TankGame")));
 
-        // Item 2: Minigame Bắn Súng
-        items.add(new InteractiveItem(
-                "shooter_game",
-                "🎯 Trường Bắn Pháo",
-                "Chơi Minigame Target Shooter 2D",
-                new Rectangle(515, 260, 250, 100),
-                () -> SceneManager.getInstance().switchScene("SHOOTER_GAME")));
-
-        // Item 3: Bảng Thông Tin Đồ Án
+        // Item 2: Bảng Thông Tin Đồ Án
         items.add(new InteractiveItem(
                 "project_info",
                 "ℹ️ Thông Tin Đồ Án",
@@ -758,59 +748,6 @@ public abstract class GamePanel extends JPanel implements Scene {
         renderGame(g2d);
     }
 }
- 
-.
---- FILE: D:\oop-project\src\app\games\shooter\ShooterGamePanel.java --- 
-package app.games.shooter;
-
-import app.core.SceneManager;
-import app.games.common.GamePanel;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.Graphics2D;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
-
-/**
- * Màn chơi Minigame Bắn Súng Quái Rơi (Target Shooter 2D).
- */
-public class ShooterGamePanel extends GamePanel {
-    public static final String SCENE_NAME = "SHOOTER_GAME";
-
-    public ShooterGamePanel() {
-        super(SCENE_NAME);
-
-        addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-                    // Trở về Dashboard
-                    SceneManager.getInstance().switchScene("DASHBOARD");
-                }
-            }
-        });
-    }
-
-    @Override
-    protected void updateGame() {
-        // Placeholder cập nhật logic shooter, wave quái rơi
-    }
-
-    @Override
-    protected void renderGame(Graphics2D g) {
-        g.setColor(new Color(30, 25, 40));
-        g.fillRect(0, 0, getWidth(), getHeight());
-
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("SansSerif", Font.BOLD, 32));
-        g.drawString("MINIGAME BẮN SÚNG (TARGET SHOOTER)", 350, 300);
-
-        g.setFont(new Font("SansSerif", Font.PLAIN, 18));
-        g.setColor(new Color(200, 200, 200));
-        g.drawString("Nhấn ESC để quay lại Dashboard", 510, 360);
-    }
-}
-
  
 .
 --- FILE: D:\oop-project\src\app\games\tank\Bullet.java --- 

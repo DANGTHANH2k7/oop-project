@@ -53,16 +53,16 @@ mindmap
 
 ### 🔹 1.3. Tính Đa Hình (Polymorphism)
 
-- **Đa hình qua Interface:** `DashboardPanel` hiện thực interface [`Scene`](../src/app/core/Scene.java). `SceneManager` chỉ cần gọi `currentScene.onEnter()` và `currentScene.onExit()` mà không cần biết đó là màn hình Dashboard, Xe Tăng hay Bắn Súng.
+- **Đa hình qua Interface:** `DashboardPanel` hiện thực interface [`Scene`](../src/app/core/Scene.java). `SceneManager` chỉ cần gọi `currentScene.onEnter()` và `currentScene.onExit()` mà không cần biết đó là màn hình Dashboard hay Xe Tăng.
 - **Đa hình qua Lớp trừu tượng (Template Method Pattern):**
-  - Trong `BaseDocsDialog`, nút bấm chơi game ở footer gọi:
+  - Trong `BaseDocsDialog`, nút bấm chơi game ở footer chỉ hiển thị khi lớp con cung cấp đích chuyển cảnh qua hook method `getGameSceneTarget()`:
 
     ```java
-    SceneManager.getInstance().switchScene(getGameSceneTarget());
+    SceneManager.getInstance().switchScene(targetScene);
     ```
 
     - Nếu đối tượng thực thi là `TankDocsDialog` $\rightarrow$ `getGameSceneTarget()` trả về `"TANK_GAME"`.
-    - Nếu đối tượng thực thi là `WeaponDocsDialog` $\rightarrow$ `getGameSceneTarget()` trả về `"SHOOTER_GAME"`.
+    - Nếu đối tượng thực thi là `WeaponDocsDialog` $\rightarrow$ `getGameSceneTarget()` mặc định trả về `null` (chỉ hiển thị hồ sơ tra cứu).
 
 - **Đa hình qua Callback (Functional Interface):** Thuộc tính `Runnable onClickAction` trong `InteractiveItem` cho phép gán đa dạng các hành vi khác nhau (`this::openTankDocs`, `this::openWeaponDocs`, `() -> switchScene(...)`) mà không cần tạo thêm nhiều class con thừa thãi.
 
@@ -115,7 +115,6 @@ classDiagram
         -InteractiveItem turnButtonItem
         -InteractiveItem cabinetItem
         -InteractiveItem weaponDocsButtonItem
-        -InteractiveItem weaponGameButtonItem
         +DashboardPanel()
         -initInteractiveItems() void
         -preloadImages() void
@@ -181,9 +180,9 @@ classDiagram
         #getTitleText()* String
         #getSubtitleText()* String
         #getAccentColor()* Color
-        #getGameButtonText()* String
-        #getGameSceneTarget()* String
-        #getGameButtonColor()* Color
+        #getGameButtonText() String
+        #getGameSceneTarget() String
+        #getGameButtonColor() Color
     }
 
     class TankDocsDialog {
@@ -209,9 +208,6 @@ classDiagram
         #getTitleText() String
         #getSubtitleText() String
         #getAccentColor() Color
-        #getGameButtonText() String
-        #getGameSceneTarget() String
-        #getGameButtonColor() Color
     }
 
     %% ================= RELATIONSHIPS =================
@@ -307,8 +303,5 @@ stateDiagram-v2
     EXHIBIT_VIEW --> TANK_VIEW : Nút "Quay 180°" / Phím Space / Mũi tên
 
     TANK_VIEW --> Scene_TankGame : Click "Vào Trận Địa Xe Tăng"
-    EXHIBIT_VIEW --> Scene_ShooterGame : Click "Vào Trường Bắn Pháo"
-
     Scene_TankGame --> TANK_VIEW : Phím ESC trong game
-    Scene_ShooterGame --> EXHIBIT_VIEW : Phím ESC trong game
 ```

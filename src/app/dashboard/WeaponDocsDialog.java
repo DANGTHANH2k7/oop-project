@@ -32,7 +32,4 @@ public class WeaponDocsDialog extends BaseDocsDialog {
     @Override protected String getTitleText() { return "DANH MỤC VŨ KHÍ & TRANG BỊ"; }
     @Override protected String getSubtitleText() { return "Phân loại vũ khí bộ binh và khí tài thông tin"; }
     @Override protected Color getAccentColor() { return CYAN_ACCENT; }
-    @Override protected String getGameButtonText() { return "🎯 Vào Chơi Minigame Bắn Súng"; }
-    @Override protected String getGameSceneTarget() { return "SHOOTER_GAME"; }
-    @Override protected Color getGameButtonColor() { return new Color(37, 99, 235); }
 }

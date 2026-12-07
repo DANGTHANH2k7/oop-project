@@ -44,7 +44,7 @@ private final Rectangle cabinetHitbox = new Rectangle(400, 240, 480, 360);
   - Nếu click vào `turnBtnBounds`: Gọi `toggleDirection()` để xoay 180°.
   - Nếu click vào `docsBtnBounds` hoặc thân xe tăng: Mở hộp thoại `TankDocsDialog`.
   - Nếu click vào `gameBtnBounds`: Chuyển cảnh sang `TANK_GAME`.
-  - Nếu ở hướng tủ kính và click vào `cabinetHitbox`: Chuyển cảnh sang `SHOOTER_GAME`.
+  - Nếu ở hướng tủ kính và click vào `cabinetHitbox` hoặc nút xem hồ sơ: Mở hộp thoại `WeaponDocsDialog`.
 - **Phím tắt nhanh:** Lắng nghe phím `Space`, `Left`, `Right` để xoay góc nhìn mà không cần click chuột.
 
 ### 🔹 1.4. Vòng đời Scene (`Scene Lifecycle`)
@@ -138,7 +138,6 @@ classDiagram
             -InteractiveItem turnButtonItem
             -InteractiveItem cabinetItem
             -InteractiveItem weaponDocsButtonItem
-            -InteractiveItem weaponGameButtonItem
             +DashboardPanel()
             -initInteractiveItems() void
             -preloadImages() void
@@ -186,9 +185,9 @@ classDiagram
             #getTitleText()* String
             #getSubtitleText()* String
             #getAccentColor()* Color
-            #getGameButtonText()* String
-            #getGameSceneTarget()* String
-            #getGameButtonColor()* Color
+            #getGameButtonText() String
+            #getGameSceneTarget() String
+            #getGameButtonColor() Color
         }
 
         class TankDocsDialog {
@@ -250,12 +249,6 @@ classDiagram
             #updateGame() void
             #renderGame(Graphics2D g) void
         }
-
-        class ShooterGamePanel {
-            +SCENE_NAME String = "SHOOTER_GAME"
-            #updateGame() void
-            #renderGame(Graphics2D g) void
-        }
     }
 
     class Main {
@@ -271,7 +264,6 @@ classDiagram
     Scene <|.. DashboardPanel : implements
     Scene <|.. GamePanel : implements
     GamePanel <|-- TankGamePanel : extends
-    GamePanel <|-- ShooterGamePanel : extends
 
     DashboardPanel *-- ViewDirection : Chứa trạng thái góc nhìn
     DashboardPanel o-- InteractiveItem : Quản lý thực thể tương tác
@@ -375,9 +367,11 @@ flowchart TD
     View1 --> UserAction
 
     %% Nhánh 2: Tương tác tủ kính ở hướng 2
-    UserAction -- "Di chuột vào tủ kính ở hướng 180°" --> HoverCab[Hiển thị highlight tủ vũ khí & Gợi ý vào game]
+    UserAction -- "Di chuột vào tủ kính ở hướng 180°" --> HoverCab[Hiển thị highlight tủ vũ khí & Nút xem hồ sơ]
     HoverCab --> ClickCab{Người dùng click chuột?}
-    ClickCab -- Có --> SwitchShooter[SceneManager.switchScene 'SHOOTER_GAME']
+    ClickCab -- Có --> OpenWeaponDocs[Mở Modal WeaponDocsDialog]
+    OpenWeaponDocs --> ReadWeaponDocs[Xem Ma Trận Vũ Khí Chiến Dịch]
+    ReadWeaponDocs --> CloseWeaponDocs[Click Đóng / Phím ESC] --> ShowDash
     ClickCab -- Không --> UserAction
 
     %% Nhánh 3: Tương tác Xe Tăng 843 ở hướng 1
@@ -400,13 +394,6 @@ flowchart TD
     PlayingTank --> TankESC{Bấm phím ESC?}
     TankESC -- Có --> StopTankLoop[pauseGame: Dừng GameLoop 60 FPS] --> ShowDash
     TankESC -- Không --> PlayingTank
-
-    %% Luồng Minigame Bắn Súng
-    SwitchShooter --> StartShooterLoop[Kích hoạt GameLoop 60 FPS cho ShooterGamePanel]
-    StartShooterLoop --> PlayingShooter[Người chơi ngắm bắn mục tiêu]
-    PlayingShooter --> ShooterESC{Bấm phím ESC?}
-    ShooterESC -- Có --> StopShooterLoop[pauseGame: Dừng GameLoop 60 FPS] --> ShowDash
-    ShooterESC -- Không --> PlayingShooter
 
     %% Nhánh đóng ứng dụng
     UserAction -- "Bấm dấu X góc cửa sổ" --> ExitApp([Kết thúc chương trình])

@@ -88,17 +88,21 @@ public abstract class BaseDocsDialog extends JDialog {
         JPanel footer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
         footer.setBackground(BG_DARK);
 
-        JButton playBtn = new JButton(getGameButtonText());
-        playBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
-        playBtn.setBackground(getGameButtonColor());
-        playBtn.setForeground(Color.WHITE);
-        playBtn.setFocusPainted(false);
-        playBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        playBtn.setPreferredSize(new Dimension(270, 42));
-        playBtn.addActionListener(e -> {
-            dispose();
-            SceneManager.getInstance().switchScene(getGameSceneTarget());
-        });
+        String targetScene = getGameSceneTarget();
+        if (targetScene != null && !targetScene.isBlank()) {
+            JButton playBtn = new JButton(getGameButtonText());
+            playBtn.setFont(new Font("SansSerif", Font.BOLD, 14));
+            playBtn.setBackground(getGameButtonColor());
+            playBtn.setForeground(Color.WHITE);
+            playBtn.setFocusPainted(false);
+            playBtn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            playBtn.setPreferredSize(new Dimension(270, 42));
+            playBtn.addActionListener(e -> {
+                dispose();
+                SceneManager.getInstance().switchScene(targetScene);
+            });
+            footer.add(playBtn);
+        }
 
         JButton closeBtn = new JButton("Đóng (ESC)");
         closeBtn.setFont(new Font("SansSerif", Font.PLAIN, 14));
@@ -109,7 +113,6 @@ public abstract class BaseDocsDialog extends JDialog {
         closeBtn.setPreferredSize(new Dimension(120, 42));
         closeBtn.addActionListener(e -> dispose());
 
-        footer.add(playBtn);
         footer.add(closeBtn);
 
         return footer;
@@ -120,7 +123,7 @@ public abstract class BaseDocsDialog extends JDialog {
     protected abstract String getTitleText();
     protected abstract String getSubtitleText();
     protected abstract Color getAccentColor();
-    protected abstract String getGameButtonText();
-    protected abstract String getGameSceneTarget();
-    protected abstract Color getGameButtonColor();
+    protected String getGameButtonText() { return null; }
+    protected String getGameSceneTarget() { return null; }
+    protected Color getGameButtonColor() { return null; }
 }
